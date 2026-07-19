@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechZone - Contacto</title>
+    <link rel="icon" type="image/png" href="img/logo2.png">
+    <!-- Bootstrap 5 CDN CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <!-- NAVBAR RESPONSIVO (Mismo diseño azul corporativo) -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <i class="bi bi-cpu-fill me-2"></i>TechZone
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="tienda.html">Tienda</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Más
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDropdown">
+                            <li><a class="dropdown-item" href="blog.html">Blog</a></li>
+                            <li><a class="dropdown-item" href="noticias.html">Noticias</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="container my-5">
+        <div class="row g-5">
+            
+            <!-- COLUMNA IZQUIERDA: FORMULARIO DE CONTACTO -->
+            <section class="col-12 col-md-6">
+                <h2 class="mb-4 fw-bold">Formulario de Contacto</h2>
+                
+                <!-- Alerta Descartable (Alert Component) -->
+                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    <strong>¡Atención!</strong> ¡Use este formulario para consultas no urgentes.
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+
+                <form id="contactForm" onsubmit="event.preventDefault(); showModal();">
+                    <!-- Nombre Completo -->
+                    <div class="mb-3">
+                        <input type="text" class="form-control" placeholder="Nombre Completo" required>
+                    </div>
+
+                    <!-- Correo Electrónico -->
+                    <div class="mb-3">
+                        <input type="email" class="form-control" placeholder="Correo Electrónico" required>
+                    </div>
+
+                    <!-- Motivo de la Consulta -->
+                    <div class="mb-3">
+                        <select class="form-select" required>
+                            <option value="" selected disabled>Seleccione un motivo</option>
+                            <option value="1">Soporte Técnico</option>
+                            <option value="2">Consultas de Ventas / Garantía</option>
+                            <option value="3">Otros</option>
+                        </select>
+                    </div>
+
+                    <!-- Adjuntar documentos -->
+                    <div class="mb-3">
+                        <label class="form-label text-muted small mb-1">Adjuntar documentos (opcional)</label>
+                        <input class="form-control form-control-sm" type="file">
+                    </div>
+
+                    <!-- Calificación de experiencia (Range) -->
+                    <div class="mb-3">
+                        <label for="customRange" class="form-label text-muted small mb-1">Califica tu experiencia de navegación (1-5)</label>
+                        <input type="range" class="form-range" min="1" max="5" id="customRange">
+                    </div>
+
+                    <!-- Checkbox de Políticas -->
+                    <div class="mb-4 form-check">
+                        <input type="checkbox" class="form-check-input" id="policyCheck" required>
+                        <label class="form-check-label text-muted small" for="policyCheck">Confirmo que he leído la política de privacidad.</label>
+                    </div>
+
+                    <!-- Botón Enviar Mensaje -->
+                    <button type="submit" class="btn btn-primary w-100 fw-bold py-2">
+                        <i class="bi bi-send-fill me-2"></i>Enviar Mensaje
+                    </button>
+                </form>
+            </section>
+
+            <!-- COLUMNA DERECHA: HORARIOS Y UBICACIÓN -->
+            <aside class="col-12 col-md-6">
+                <!-- Horarios de Atención -->
+                <h2 class="mb-3 fw-bold">Horarios de Atención</h2>
+                <p class="text-muted small mb-3">Detalle de disponibilidad de nuestro equipo de soporte.</p>
+                
+                <div class="table-responsive mb-5">
+                    <table class="table table-bordered align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">Día</th>
+                                <th scope="col">Horario</th>
+                                <th scope="col">Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">1</th>
+                                <td>Lunes - Viernes</td>
+                                <td>9:00 - 18:00</td>
+                                <td><span class="badge bg-success w-100">Abierto</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">2</th>
+                                <td>Sábado</td>
+                                <td>9:00 - 13:00</td>
+                                <td><span class="badge bg-warning text-dark w-100">Medio día</span></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">3</th>
+                                <td>Domingo</td>
+                                <td>Cerrado</td>
+                                <td><span class="badge bg-danger w-100">Cerrado</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Ubicación y Mapa -->
+                <h3 class="h4 mb-3 fw-bold"><i class="bi bi-geo-alt-fill text-danger me-2"></i>Ubicación</h3>
+                <div class="ratio ratio-16x9 shadow-sm rounded border overflow-hidden">
+                    <!-- Mapa de Google Maps Incrustado de manera responsiva -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3901.8157771746274!2d-77.03154822528766!3d-12.124765688118029!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9105c81938501c67%3A0x6b19a0a03013de55!2sISIL%20-%20Campus%20Miraflores!5e0!3m2!1ses-419!2spe!4v1710000000000!5m2!1ses-419!2spe" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- VENTANA MODAL DE CONFIRMACIÓN (Aparece al presionar Enviar Mensaje) -->
+    <div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content overflow-hidden">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title fw-bold" id="successModalLabel">¡Éxito!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-shadow="none" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body py-4">
+                    <div class="d-flex align-items-start">
+                        <i class="bi bi-check-circle-fill text-success fs-3 me-3"></i>
+                        <div>
+                            <p class="mb-0 text-dark fw-medium">Tu mensaje ha sido recibido. Te responderemos a la brevedad.</p>
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0">
+                    <button type="button" class="btn btn-primary px-4" data-bs-dismiss="modal">Aceptar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-1">Evaluación Integral Isil &copy; 2026-I</p>
+            
+            <div class="fs-4">
+                <a href="#" class="text-white me-3"><i class="bi bi-instagram"></i></a>
+                <a href="#" class="text-white me-3"><i class="bi bi-youtube"></i></a>
+                <a href="#" class="text-white"><i class="bi bi-tiktok"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JavaScript Bundle con Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Script para disparar el Modal de éxito de manera interactiva -->
+    <script>
+        function showModal() {
+            var myModal = new bootstrap.Modal(document.getElementById('successModal'));
+            myModal.show();
+        }
+    </script>
+</body>
+</html>
